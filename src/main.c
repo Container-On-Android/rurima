@@ -28,6 +28,7 @@
  *
  */
 #include "include/rurima.h"
+// NOLINTBEGIN
 bool disable_rurima_log = false;
 // clang-format off
 struct RURIMA_CONFIG rurima_global_config = {
@@ -36,6 +37,7 @@ struct RURIMA_CONFIG rurima_global_config = {
 	.quiet = false,
 	.no_progress = false,
 };
+// NOLINTEND
 // clang-format on
 static void show_help(void)
 {
@@ -183,7 +185,7 @@ static void reset_path_env(void)
 		return;
 	}
 	exe_path[PATH_MAX - 1] = '\0';
-	for (int i = strlen(exe_path) - 1; i >= 0; i--) {
+	for (size_t i = strlen(exe_path) - 1; i >= 0; i--) {
 		if (exe_path[i] == '/') {
 			exe_path[i] = '\0';
 			break;
@@ -291,10 +293,17 @@ int main(int argc, char **argv)
 			return 0;
 		}
 		if (strcmp(argv[i], "run") == 0) {
+			rurima_warning("{yellow}Are you Moe-hacker?\n");
 			rurima_run(argc - i - 1, &argv[i + 1]);
 			return 0;
 		}
+		if (strcmp(argv[i], "create") == 0) {
+			rurima_warning("{yellow}Are you Moe-hacker?\n");
+			rurima_create(argc - i - 1, &argv[i + 1]);
+			return 0;
+		}
 		if (strcmp(argv[i], "netns") == 0) {
+			rurima_warning("{yellow}Are you Moe-hacker?\n");
 			rurima_netns_wrapper(argc - i - 1, &argv[i + 1]);
 			return 0;
 		}
@@ -303,7 +312,13 @@ int main(int argc, char **argv)
 			return 0;
 		}
 		if (strcmp(argv[i], "sfx") == 0) {
+			rurima_warning("{yellow}Are you Moe-hacker?\n");
 			rurima_sfx(argc - i - 1, &argv[i + 1]);
+			return 0;
+		}
+		if (strcmp(argv[i], "tmx") == 0) {
+			rurima_warning("{yellow}Are you Moe-hacker?\n");
+			rurima_setup_termux_tmp();
 			return 0;
 		}
 		show_help();

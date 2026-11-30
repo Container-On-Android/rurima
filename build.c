@@ -57,8 +57,8 @@
 #if __STDC_VERSION__ < 202000L
 #ifndef bool
 #define bool _Bool
-#define true ((_Bool) + 1u)
-#define false ((_Bool) + 0u)
+#define true ((_Bool)1u)
+#define false ((_Bool)0u)
 #endif
 #endif
 #define ERROR_NUM 114
@@ -837,6 +837,7 @@ int main(int argc, char **argv)
 	check_and_add_lib("-lpthread", false);
 	build();
 	remove_test_dot_c();
+	printf("\n\nThis program has Super Neko Powers! >w<\n");
 	return 0;
 }
 

@@ -7,7 +7,9 @@ set(RURIMA_CORE_SOURCES
     src/net.c
     src/checkdep.c
     src/dockerhub.c
+    src/bundle.c
     src/exec.c
+    src/termux.c
     src/info.c
     src/lxcmirror.c
     src/shared.c
@@ -24,7 +26,6 @@ set(RURIMA_CORE_SOURCES
     src/ruri/src/cprintf.c
     src/ruri/src/info.c
     src/ruri/src/rurienv.c
-    src/ruri/src/rurifetch.c
     src/ruri/src/seccomp.c
     src/ruri/src/signal.c
     src/ruri/src/umount.c
@@ -32,12 +33,15 @@ set(RURIMA_CORE_SOURCES
     src/ruri/src/rootless.c
     src/ruri/src/mount.c
     src/ruri/src/k2v.c
+    src/ruri/src/k2v3.c
+    src/ruri/src/watchdog.c
     src/ruri/src/elf-magic.c
     src/ruri/src/config.c
     src/ruri/src/cgroup.c
     src/ruri/src/passwd.c
     src/ruri/src/ps.c
     src/ruri/src/ruri.c
+    src/ruri/src/flags.c
     # ruri easteregg
     src/ruri/src/easteregg/action.c
     src/ruri/src/easteregg/nekofeng.c
